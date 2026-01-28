@@ -1,0 +1,223 @@
+.counter-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(145deg, #1a1a2e 0%, #0f3460 50%, #16213e 100%);
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.counter-container::before {
+  content: '';
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(14, 195, 255, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  top: -100px;
+  right: -100px;
+  animation: float 6s ease-in-out infinite;
+}
+
+.counter-container::after {
+  content: '';
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255, 100, 200, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  bottom: -50px;
+  left: -150px;
+  animation: float 8s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(30px);
+  }
+}
+
+.title {
+  color: #ffffff;
+  font-size: 3rem;
+  margin-bottom: 3rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #0ecbff 0%, #ff64c8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  z-index: 1;
+}
+
+.counter-display {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 30px;
+  padding: 3rem 4rem;
+  margin-bottom: 3rem;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  transition: all 0.3s ease;
+}
+
+.counter-display:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(14, 203, 255, 0.3);
+  transform: translateY(-5px);
+}
+
+.counter-value {
+  font-size: 5rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #0ecbff 0%, #ff64c8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+  line-height: 1;
+  transition: all 0.5s ease;
+}
+
+.counter-value.scale-animate {
+  animation: scaleInOut 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes scaleInOut {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.7);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.button-group {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.btn {
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+  z-index: 0;
+}
+
+.btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn span {
+  position: relative;
+  z-index: 1;
+}
+
+.btn:hover {
+  transform: translateY(-4px) scale(1.05);
+}
+
+.btn:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+.btn-increment {
+  background: linear-gradient(135deg, #0ecbff 0%, #0fa3d9 100%);
+  box-shadow: 0 10px 30px rgba(14, 203, 255, 0.3);
+}
+
+.btn-increment:hover {
+  box-shadow: 0 15px 40px rgba(14, 203, 255, 0.5);
+}
+
+.btn-decrement {
+  background: linear-gradient(135deg, #ff64c8 0%, #ff3d9e 100%);
+  box-shadow: 0 10px 30px rgba(255, 100, 200, 0.3);
+}
+
+.btn-decrement:hover {
+  box-shadow: 0 15px 40px rgba(255, 100, 200, 0.5);
+}
+
+.btn-reset {
+  background: linear-gradient(135deg, #ffa500 0%, #ff8c00 100%);
+  box-shadow: 0 10px 30px rgba(255, 165, 0, 0.3);
+}
+
+.btn-reset:hover {
+  box-shadow: 0 15px 40px rgba(255, 165, 0, 0.5);
+}
+
+@media (max-width: 600px) {
+  .title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .counter-value {
+    font-size: 3.5rem;
+  }
+
+  .counter-display {
+    padding: 2rem 2.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .button-group {
+    width: 100%;
+    padding: 0 1rem;
+    gap: 1rem;
+  }
+
+  .btn {
+    flex: 1;
+    min-width: 80px;
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+  }
+}
